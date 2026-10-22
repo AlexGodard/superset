@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, expect, mock, test } from "bun:test";
 import type { useNavigate } from "@tanstack/react-router";
 import { useNewWorkspaceDraftStore } from "renderer/stores/new-workspace-draft";
+import { useWorkspaceCreateDefaultsStore } from "renderer/stores/workspace-create-defaults";
 import {
 	openNewSession,
 	openNewWorkspace,
@@ -16,6 +17,8 @@ const v2 = {
 
 function resetStores() {
 	useNewWorkspaceDraftStore.getState().resetDraft();
+	useWorkspaceCreateDefaultsStore.getState().setLastHostId(null);
+	useWorkspaceCreateDefaultsStore.getState().setAutoHost(false);
 }
 
 beforeEach(() => {
@@ -62,6 +65,15 @@ test("a host the caller asks for goes in the URL", () => {
 		expect.objectContaining({
 			search: { projectId: "project-a", host: "cloud" },
 		}),
+	);
+});
+
+test("project handoff leaves the host to Auto when Auto picks hosts", () => {
+	useWorkspaceCreateDefaultsStore.getState().setAutoHost(true);
+	useWorkspaceCreateDefaultsStore.getState().setLastHostId("other-machine");
+	openNewWorkspace(v2, "project-a");
+	expect(navigate).toHaveBeenCalledWith(
+		expect.objectContaining({ search: { projectId: "project-a" } }),
 	);
 });
 
