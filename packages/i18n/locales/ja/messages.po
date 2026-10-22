@@ -3618,6 +3618,9 @@ msgstr "許可中..."
 msgid "Auto"
 msgstr "自動"
 
+msgid "Auto · {hostLabel}"
+msgstr "自動 · {hostLabel}"
+
 msgid "Auto (system)"
 msgstr "自動(システム)"
 
@@ -4810,6 +4813,14 @@ msgstr "Paradevから通知するタイミングを選びます。"
 
 msgid "Choose where agents started from comments, design mode, and Pages open."
 msgstr "コメント、デザインモード、Pages から起動したエージェントを開く場所を選択します。"
+
+msgid "Choose your default skin tone"
+msgstr "デフォルトの肌の色を選択"
+msgid "Choosing a host…"
+msgstr "ホストを選択中…"
+
+msgid "Choosing this removes any credential saved here for {label}."
+msgstr "これを選ぶと、ここに保存されている {label} の認証情報は削除されます。"
 
 msgid "CI failed"
 msgstr "CIが失敗しました"
@@ -14155,6 +14166,9 @@ msgstr "公開されているエージェント設定はまだありません。
 
 msgid "No pull requests found."
 msgstr "プルリクエストが見つかりません。"
+
+msgid "No ranked host fits; using this device"
+msgstr "条件に合うホストがありません。このデバイスを使用します"
 
 msgid "No release notes at {url}"
 msgstr "{url} にリリースノートがありません"
