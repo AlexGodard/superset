@@ -16,6 +16,7 @@ import { useFeatureFlagEnabled } from "posthog-js/react";
 import {
 	HiCheck,
 	HiOutlineComputerDesktop,
+	HiOutlineScale,
 	HiOutlineServer,
 } from "react-icons/hi2";
 import { GATED_FEATURES, paywall } from "renderer/components/Paywall";
@@ -30,6 +31,13 @@ import { useNewWorkspacePageEnabled } from "renderer/stores/new-workspace-page";
 import { PickerChevron } from "../PickerChevron";
 import { CloudDeviceOption } from "./components/CloudDeviceOption";
 import { useWorkspaceHostOptions } from "./hooks/useWorkspaceHostOptions";
+
+interface AutoHostOption {
+	selected: boolean;
+	/** Why the ranker chose the host; null while it is still choosing. */
+	reason: string | null;
+	onSelect: () => void;
+}
 
 interface DevicePickerProps {
 	hostId: string | null;
@@ -48,6 +56,8 @@ interface DevicePickerProps {
 	disabled?: boolean;
 	/** False on surfaces that can only launch on a host. */
 	offersCloud?: boolean;
+	/** Offers "Auto": the host ranker picks, and hostId is its pick. */
+	auto?: AutoHostOption;
 }
 
 function getSelectedIcon(
@@ -71,6 +81,7 @@ export function DevicePicker({
 	showLocalOnlineState = false,
 	disabled,
 	offersCloud = true,
+	auto,
 }: DevicePickerProps) {
 	const { t } = useLingui();
 	const { machineId } = useLocalHostService();
@@ -78,8 +89,9 @@ export function DevicePicker({
 	const isNewPage = useNewWorkspacePageEnabled();
 	const { currentDeviceName, localHostIsOnline, otherHosts } =
 		useWorkspaceHostOptions();
+	const isAuto = auto?.selected === true;
 	const isLocal = hostId === null || hostId === machineId;
-	const selectedLabel =
+	const hostLabel =
 		hostId === CLOUD_HOST_ID
 			? t({
 					message: "Cloud",
@@ -93,6 +105,11 @@ export function DevicePicker({
 					t({
 						message: "Unknown Host",
 					}));
+	const selectedLabel = !isAuto
+		? hostLabel
+		: auto.reason === null
+			? t({ message: "Auto" })
+			: t({ message: `Auto · ${hostLabel}` });
 	// For direct (local) use the app itself is the host, so it's tautologically
 	// online and gets no indicator. Relay-dispatched contexts opt into showing
 	// the local device's relay connectivity instead.
@@ -112,12 +129,18 @@ export function DevicePicker({
 					aria-label={t({
 						message: `Device: ${selectedLabel}`,
 					})}
-					title={selectedLabel}
+					title={isAuto && auto.reason ? auto.reason : selectedLabel}
 				>
-					{getSelectedIcon(
-						hostId,
-						machineId,
-						isNewPage ? "size-3.5 shrink-0" : "size-4 shrink-0",
+					{isAuto ? (
+						<HiOutlineScale
+							className={isNewPage ? "size-3.5 shrink-0" : "size-4 shrink-0"}
+						/>
+					) : (
+						getSelectedIcon(
+							hostId,
+							machineId,
+							isNewPage ? "size-3.5 shrink-0" : "size-4 shrink-0",
+						)
 					)}
 					<span className="truncate">{selectedLabel}</span>
 					{selectedOnline !== null && <OnlineDot online={selectedOnline} />}
@@ -128,13 +151,20 @@ export function DevicePicker({
 				align="start"
 				className={cn("w-72", FORM_PICKER_MENU_CLASS)}
 			>
+				{auto && (
+					<DropdownMenuItem onSelect={auto.onSelect}>
+						<HiOutlineScale className="size-4" />
+						<span className="flex-1">{t({ message: "Auto" })}</span>
+						{isAuto && <HiCheck className="size-4" />}
+					</DropdownMenuItem>
+				)}
 				<DropdownMenuItem onSelect={() => onSelectHostId(machineId)}>
 					<HiOutlineComputerDesktop className="size-4" />
 					<span className="flex-1">
 						<Trans>Local Device</Trans>
 					</span>
 					{localOnline !== null && <OnlineDot online={localOnline} />}
-					{isLocal && <HiCheck className="size-4" />}
+					{isLocal && !isAuto && <HiCheck className="size-4" />}
 				</DropdownMenuItem>
 				{offersCloud && (
 					<CloudDeviceOption
@@ -159,7 +189,7 @@ export function DevicePicker({
 								className={cn("w-72", FORM_PICKER_MENU_CLASS)}
 							>
 								{otherHosts.map((host) => {
-									const isSelected = hostId === host.id;
+									const isSelected = hostId === host.id && !isAuto;
 
 									return (
 										<DropdownMenuItem

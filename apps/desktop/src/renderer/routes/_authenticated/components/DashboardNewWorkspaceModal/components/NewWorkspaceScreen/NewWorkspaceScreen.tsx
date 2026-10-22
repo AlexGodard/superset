@@ -100,6 +100,7 @@ import { CloudSetupHint } from "./components/CloudSetupHint";
 import { SamplePrompts } from "./components/SamplePrompts";
 import { PROMPT_PLACEHOLDERS } from "./components/SamplePrompts/constants";
 import { SupersetIcon } from "./components/SupersetIcon";
+import { useAutoHostSelection } from "./hooks/useAutoHostSelection";
 import { useBaseBranchReset } from "./hooks/useBaseBranchReset";
 import { useCloudOnboardingGate } from "./hooks/useCloudOnboardingGate";
 import { useConsumeHostIntent } from "./hooks/useConsumeHostIntent";
@@ -180,9 +181,16 @@ export function NewWorkspaceScreen({
 	const setLastHostId = useWorkspaceCreateDefaultsStore(
 		(state) => state.setLastHostId,
 	);
+	// Auto's pick stands in for the saved host while Auto is on; lastHostId
+	// keeps the last manual pick.
+	const [autoPickedHostId, setAutoPickedHostId] = useState<string | null>(null);
+	const applyAutoHost = useCallback(
+		(patch: { hostId: string }) => setAutoPickedHostId(patch.hostId),
+		[],
+	);
 	const hostId = resolveLaunchHost({
 		intentHostId: preSelectedHostId,
-		savedHostId: lastHostId,
+		savedHostId: autoPickedHostId ?? lastHostId,
 		machineId,
 	});
 	const clearHostIntent = useCallback(() => {
@@ -505,9 +513,31 @@ export function NewWorkspaceScreen({
 		),
 	);
 
+	const { otherHosts, hostsSettled } = useWorkspaceHostOptions();
+	const autoHostSelection = useAutoHostSelection({
+		projectId,
+		isSession,
+		hostId,
+		machineId,
+		localHostIsReachable: !!activeHostUrl,
+		otherHosts,
+		hostsSettled,
+		preSelectedHostId,
+		updateDraft: applyAutoHost,
+	});
+	const isAutoHostActive = autoHostSelection.active;
+	useEffect(() => {
+		if (!isAutoHostActive) setAutoPickedHostId(null);
+	}, [isAutoHostActive]);
+	const deselectAutoHost = autoHostSelection.deselect;
+
 	const handleSelectHostId = useCallback(
-		(next: string | null) => setLastHostId(next),
-		[setLastHostId],
+		(next: string | null) => {
+			deselectAutoHost();
+			setAutoPickedHostId(null);
+			setLastHostId(next);
+		},
+		[deselectAutoHost, setLastHostId],
 	);
 	const handleSelectProject = useCallback(
 		(selectedProjectId: string | null) => {
@@ -807,7 +837,6 @@ export function NewWorkspaceScreen({
 		};
 	}, [selectedAgent, setSelectedAgent, agentConfigs, catalogs, isCloudHost]);
 
-	const { otherHosts, hostsSettled } = useWorkspaceHostOptions();
 	const selectedRemoteHostPresence = useMemo(
 		() =>
 			resolveRemoteHostPresence({
@@ -882,6 +911,8 @@ export function NewWorkspaceScreen({
 			return t({
 				message: "Select a project",
 			});
+		if (autoHostSelection.isResolving)
+			return t({ message: "Choosing a host…" });
 		if (!hostId)
 			return t({
 				message: "No active host",
@@ -907,6 +938,7 @@ export function NewWorkspaceScreen({
 		selectedRemoteHostPresence,
 		isCloudTargetLoading,
 		environmentsQuery.isError,
+		autoHostSelection.isResolving,
 		t,
 	]);
 
@@ -1074,10 +1106,13 @@ export function NewWorkspaceScreen({
 				});
 				return;
 			}
-			void createWorkspace({ fromOnboarding });
+			void autoHostSelection.submitAndReportPlacement(() =>
+				createWorkspace({ fromOnboarding }),
+			);
 		},
 		[
 			activeHostUrl,
+			autoHostSelection.submitAndReportPlacement,
 			isCloudHost,
 			cloudEnabled,
 			cloudNotOnPlan,
@@ -1263,7 +1298,19 @@ export function NewWorkspaceScreen({
 		/>
 	);
 	const devicePicker = (
-		<DevicePicker hostId={hostId} onSelectHostId={handleSelectHostId} />
+		<DevicePicker
+			hostId={hostId}
+			onSelectHostId={handleSelectHostId}
+			auto={
+				autoHostSelection.available
+					? {
+							selected: autoHostSelection.active,
+							reason: autoHostSelection.reason,
+							onSelect: autoHostSelection.select,
+						}
+					: undefined
+			}
+		/>
 	);
 	const contextPickers = (
 		<>
