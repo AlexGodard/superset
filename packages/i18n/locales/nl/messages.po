@@ -3610,6 +3610,9 @@ msgstr "Autoriseren..."
 msgid "Auto"
 msgstr "Automatisch"
 
+msgid "Auto · {hostLabel}"
+msgstr "Automatisch · {hostLabel}"
+
 msgid "Auto (system)"
 msgstr "Automatisch (systeem)"
 
@@ -4802,6 +4805,14 @@ msgstr "Kies wanneer Paradev je een seintje geeft."
 
 msgid "Choose where agents started from comments, design mode, and Pages open."
 msgstr "Kies waar agents worden geopend die vanuit opmerkingen, de ontwerpmodus en Pages worden gestart."
+
+msgid "Choose your default skin tone"
+msgstr "Kies je standaard huidskleur"
+msgid "Choosing a host…"
+msgstr "Host kiezen…"
+
+msgid "Choosing this removes any credential saved here for {label}."
+msgstr "Als je dit kiest, worden alle hier opgeslagen inloggegevens voor {label} verwijderd."
 
 msgid "CI failed"
 msgstr "CI mislukt"
@@ -14138,6 +14149,9 @@ msgstr "Nog geen publieke agentconfiguraties. Deze route is klaar voor toekomsti
 
 msgid "No pull requests found."
 msgstr "Geen pull requests gevonden."
+
+msgid "No ranked host fits; using this device"
+msgstr "Geen gerangschikte host past; dit apparaat wordt gebruikt"
 
 msgid "No release notes at {url}"
 msgstr "Geen releasenotes op {url}"
