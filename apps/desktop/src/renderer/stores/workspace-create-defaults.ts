@@ -76,7 +76,11 @@ interface WorkspaceCreateDefaultsState {
 	checkout: "worktree" | "local";
 	/** Keyed by project id, `NO_PROJECT_KEY` for none. Capped at `MAX_CLOUD_CHOICES`. */
 	cloudChoices: Record<string, CloudCreateChoice>;
-	/** Let the host ranker pick the host; lastHostId keeps the last manual pick. */
+	/**
+	 * Let the host ranker pick the host. On by default: a host picked by hand
+	 * is that one workspace's (the draft's autoHostDeclined), and lastHostId
+	 * keeps it for the surfaces that read it.
+	 */
 	autoHost: boolean;
 	/** User closed the sample-prompt suggestions on the create surface. */
 	samplePromptsDismissed: boolean;
@@ -113,7 +117,7 @@ export const useWorkspaceCreateDefaultsStore =
 					lastHostId: null,
 					checkout: "worktree",
 					cloudChoices: {},
-					autoHost: false,
+					autoHost: true,
 					samplePromptsDismissed: false,
 
 					setLastProjectId: (projectId) => set({ lastProjectId: projectId }),
@@ -211,6 +215,11 @@ export const useWorkspaceCreateDefaultsStore =
 									}),
 								),
 							};
+						}
+						// The fork's version 4 made Auto the default; a manual pick no longer
+						// turns it off. Upstream's version 4 is the size strip above.
+						if (fromVersion < 4 && next && typeof next === "object") {
+							next = { ...next, autoHost: true };
 						}
 						return next as unknown as WorkspaceCreateDefaultsState;
 					},
