@@ -110,6 +110,7 @@ import type {
 	SubagentPaneData,
 } from "./types";
 import { isWorktreeMissing } from "./utils/isWorktreeMissing";
+import { mobilePaneEnabled } from "./utils/mobilePaneEnabled";
 import {
 	closeVisibleChangesPane,
 	findVisibleChangesPane,
@@ -262,8 +263,9 @@ function WorkspaceContent() {
 		workspaceId,
 		isPaneAreaEnabled: isRightPaneAreaEnabled,
 	});
-	const isMobilePaneEnabled =
-		useFeatureFlagEnabled(FEATURE_FLAGS.MOBILE_PANE) === true;
+	const isMobilePaneEnabled = mobilePaneEnabled(
+		useFeatureFlagEnabled(FEATURE_FLAGS.MOBILE_PANE),
+	);
 	const { store: rightStore, isLayoutReady: isRightLayoutReady } =
 		useWorkspacePaneLayout({ slot: "rightPaneLayout" });
 	useRestoreExpandedPaneArea({
