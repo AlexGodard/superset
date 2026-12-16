@@ -15347,6 +15347,9 @@ msgstr "De weergave van resourcegebruik in het opdrachtenpalet openen"
 msgid "Open the run's workspace"
 msgstr "De werkruimte van de run openen"
 
+msgid "Open the sidebar and scroll to the workspace on screen"
+msgstr "De zijbalk openen en naar de werkruimte op het scherm scrollen"
+
 msgid "Open the sign-in page and enter this code. Codex then uses this account on this machine and in cloud workspaces."
 msgstr "Open de inlogpagina en voer deze code in. Codex gebruikt dit account daarna op deze computer en in cloudwerkruimtes."
 
@@ -20106,6 +20109,9 @@ msgstr "Vertaling tonen"
 
 msgid "Show workspace activity"
 msgstr "Werkruimteactiviteit tonen"
+
+msgid "Show Workspace in Sidebar"
+msgstr "Werkruimte in de zijbalk tonen"
 
 msgid "showArrow opt-in"
 msgstr "showArrow inschakelen"

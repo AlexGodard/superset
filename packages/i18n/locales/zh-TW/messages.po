@@ -15347,6 +15347,9 @@ msgstr "在命令面板中開啟資源用量檢視"
 msgid "Open the run's workspace"
 msgstr "開啟這次執行的工作區"
 
+msgid "Open the sidebar and scroll to the workspace on screen"
+msgstr "開啟側邊欄並捲動到目前顯示的工作區"
+
 msgid "Open the sign-in page and enter this code. Codex then uses this account on this machine and in cloud workspaces."
 msgstr "開啟登入頁面並輸入此代碼。之後 Codex 將在本機和雲端工作區中使用此帳戶。"
 
@@ -20106,6 +20109,9 @@ msgstr "顯示譯文"
 
 msgid "Show workspace activity"
 msgstr "顯示工作區動態"
+
+msgid "Show Workspace in Sidebar"
+msgstr "在側邊欄中顯示工作區"
 
 msgid "showArrow opt-in"
 msgstr "showArrow按需開啟"

@@ -15347,6 +15347,9 @@ msgstr "Abrir la vista de uso de recursos en la paleta de comandos"
 msgid "Open the run's workspace"
 msgstr "Abrir el espacio de trabajo de la ejecución"
 
+msgid "Open the sidebar and scroll to the workspace on screen"
+msgstr "Abrir la barra lateral y desplazarse hasta el espacio de trabajo en pantalla"
+
 msgid "Open the sign-in page and enter this code. Codex then uses this account on this machine and in cloud workspaces."
 msgstr "Abre la página de inicio de sesión e introduce este código. Después, Codex usará esta cuenta en este equipo y en los espacios de trabajo en la nube."
 
@@ -20106,6 +20109,9 @@ msgstr "Ver la traducción"
 
 msgid "Show workspace activity"
 msgstr "Mostrar actividad del espacio de trabajo"
+
+msgid "Show Workspace in Sidebar"
+msgstr "Mostrar el espacio de trabajo en la barra lateral"
 
 msgid "showArrow opt-in"
 msgstr "showArrow opcional"

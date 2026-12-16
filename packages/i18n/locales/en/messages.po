@@ -15347,6 +15347,9 @@ msgstr "Open the resource usage view in the command palette"
 msgid "Open the run's workspace"
 msgstr "Open the run's workspace"
 
+msgid "Open the sidebar and scroll to the workspace on screen"
+msgstr "Open the sidebar and scroll to the workspace on screen"
+
 msgid "Open the sign-in page and enter this code. Codex then uses this account on this machine and in cloud workspaces."
 msgstr "Open the sign-in page and enter this code. Codex then uses this account on this machine and in cloud workspaces."
 
@@ -20106,6 +20109,9 @@ msgstr "Show translation"
 
 msgid "Show workspace activity"
 msgstr "Show workspace activity"
+
+msgid "Show Workspace in Sidebar"
+msgstr "Show Workspace in Sidebar"
 
 msgid "showArrow opt-in"
 msgstr "showArrow opt-in"

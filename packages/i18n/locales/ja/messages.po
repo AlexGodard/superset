@@ -15347,6 +15347,9 @@ msgstr "コマンドパレットでリソース使用状況ビューを開く"
 msgid "Open the run's workspace"
 msgstr "実行のワークスペースを開く"
 
+msgid "Open the sidebar and scroll to the workspace on screen"
+msgstr "サイドバーを開き、表示中のワークスペースまでスクロールする"
+
 msgid "Open the sign-in page and enter this code. Codex then uses this account on this machine and in cloud workspaces."
 msgstr "サインインページを開いてこのコードを入力してください。その後、Codex はこのマシンとクラウドワークスペースでこのアカウントを使用します。"
 
@@ -20106,6 +20109,9 @@ msgstr "翻訳を表示"
 
 msgid "Show workspace activity"
 msgstr "ワークスペースのアクティビティを表示"
+
+msgid "Show Workspace in Sidebar"
+msgstr "サイドバーでワークスペースを表示"
 
 msgid "showArrow opt-in"
 msgstr "showArrowで有効化"
