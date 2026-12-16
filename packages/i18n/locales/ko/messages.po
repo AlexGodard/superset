@@ -14905,6 +14905,9 @@ msgstr "명령 팔레트에서 리소스 사용량 보기를 엽니다"
 msgid "Open the run's workspace"
 msgstr "실행의 워크스페이스 열기"
 
+msgid "Open the sidebar and scroll to the workspace on screen"
+msgstr "사이드바를 열고 화면에 있는 워크스페이스로 스크롤합니다"
+
 msgid "open the task in a workspace"
 msgstr "워크스페이스에서 작업을 열"
 
@@ -19393,6 +19396,9 @@ msgstr "번역 보기"
 
 msgid "Show workspace activity"
 msgstr "워크스페이스 활동 표시"
+
+msgid "Show Workspace in Sidebar"
+msgstr "사이드바에서 워크스페이스 표시"
 
 msgid "showArrow opt-in"
 msgstr "showArrow 선택 사용"

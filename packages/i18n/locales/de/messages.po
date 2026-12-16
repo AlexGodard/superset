@@ -14905,6 +14905,9 @@ msgstr "Die Ressourcen-Ansicht in der Befehlspalette öffnen"
 msgid "Open the run's workspace"
 msgstr "Arbeitsbereich des Laufs öffnen"
 
+msgid "Open the sidebar and scroll to the workspace on screen"
+msgstr "Seitenleiste öffnen und zum angezeigten Arbeitsbereich scrollen"
+
 msgid "open the task in a workspace"
 msgstr "die Aufgabe in einem Arbeitsbereich öffnen"
 
@@ -19393,6 +19396,9 @@ msgstr "Übersetzung anzeigen"
 
 msgid "Show workspace activity"
 msgstr "Arbeitsbereichsaktivität anzeigen"
+
+msgid "Show Workspace in Sidebar"
+msgstr "Arbeitsbereich in der Seitenleiste anzeigen"
 
 msgid "showArrow opt-in"
 msgstr "showArrow aktiviert"

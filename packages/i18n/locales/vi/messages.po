@@ -14905,6 +14905,9 @@ msgstr "Mở khung tài nguyên trong bảng lệnh"
 msgid "Open the run's workspace"
 msgstr "Mở workspace của lần chạy"
 
+msgid "Open the sidebar and scroll to the workspace on screen"
+msgstr "Mở thanh bên và cuộn tới workspace đang hiển thị"
+
 msgid "open the task in a workspace"
 msgstr "mở tác vụ trong một workspace"
 
@@ -19393,6 +19396,9 @@ msgstr "Xem bản dịch"
 
 msgid "Show workspace activity"
 msgstr "Hiện hoạt động của workspace"
+
+msgid "Show Workspace in Sidebar"
+msgstr "Hiện workspace trong thanh bên"
 
 msgid "showArrow opt-in"
 msgstr "bật showArrow"

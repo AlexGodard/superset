@@ -213,6 +213,20 @@ export const HOTKEYS_REGISTRY = {
 			message: "Navigate to the next workspace in the sidebar",
 		}),
 	},
+	SHOW_WORKSPACE_IN_SIDEBAR: {
+		key: {
+			mac: L("meta+shift+e"),
+			windows: L("ctrl+shift+alt+f"),
+			linux: L("ctrl+shift+alt+f"),
+		},
+		label: msg({
+			message: "Show Workspace in Sidebar",
+		}),
+		category: "Workspace",
+		description: msg({
+			message: "Open the sidebar and scroll to the workspace on screen",
+		}),
+	},
 	OPEN_WORKSPACE_LIST: {
 		key: {
 			mac: L("meta+period"),

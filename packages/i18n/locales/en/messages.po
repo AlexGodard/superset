@@ -14905,6 +14905,9 @@ msgstr "Open the resource usage view in the command palette"
 msgid "Open the run's workspace"
 msgstr "Open the run's workspace"
 
+msgid "Open the sidebar and scroll to the workspace on screen"
+msgstr "Open the sidebar and scroll to the workspace on screen"
+
 msgid "open the task in a workspace"
 msgstr "open the task in a workspace"
 
@@ -19393,6 +19396,9 @@ msgstr "Show translation"
 
 msgid "Show workspace activity"
 msgstr "Show workspace activity"
+
+msgid "Show Workspace in Sidebar"
+msgstr "Show Workspace in Sidebar"
 
 msgid "showArrow opt-in"
 msgstr "showArrow opt-in"

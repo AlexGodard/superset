@@ -14905,6 +14905,9 @@ msgstr "Открыть просмотр потребления ресурсов 
 msgid "Open the run's workspace"
 msgstr "Открыть рабочую область запуска"
 
+msgid "Open the sidebar and scroll to the workspace on screen"
+msgstr "Открыть боковую панель и прокрутить к рабочей области на экране"
+
 msgid "open the task in a workspace"
 msgstr "открыть задачу в рабочей области"
 
@@ -19393,6 +19396,9 @@ msgstr "Показать перевод"
 
 msgid "Show workspace activity"
 msgstr "Показать активность рабочего пространства"
+
+msgid "Show Workspace in Sidebar"
+msgstr "Показать рабочую область в боковой панели"
 
 msgid "showArrow opt-in"
 msgstr "showArrow по желанию"

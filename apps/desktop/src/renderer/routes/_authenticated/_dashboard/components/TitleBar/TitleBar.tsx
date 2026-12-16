@@ -26,6 +26,7 @@ import {
 	WindowControlsInset,
 } from "../WindowControlsInset";
 import { NewWorkspaceButton } from "./components/NewWorkspaceButton";
+import { RevealWorkspaceButton } from "./components/RevealWorkspaceButton";
 import { WorkspaceSwitcherButton } from "./components/WorkspaceSwitcherButton";
 import { shellFrameColor } from "./utils/shellFrameColor";
 
@@ -129,6 +130,7 @@ export function TitleBar() {
 						<ZoomStable enabled={isMac} className="flex items-center gap-0.5">
 							<NavigationControls />
 							<SidebarToggle />
+							<RevealWorkspaceButton />
 							{isListPanelCollapsed && <WorkspaceSwitcherButton />}
 							{isListPanelCollapsed && <NewWorkspaceButton />}
 							<PortsDropdown align="start" />

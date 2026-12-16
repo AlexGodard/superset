@@ -14905,6 +14905,9 @@ msgstr "Otevřít v paletě příkazů přehled využití prostředků"
 msgid "Open the run's workspace"
 msgstr "Otevřít pracovní prostor běhu"
 
+msgid "Open the sidebar and scroll to the workspace on screen"
+msgstr "Otevřít postranní panel a posunout na pracovní prostor na obrazovce"
+
 msgid "open the task in a workspace"
 msgstr "otevřít úkol v pracovním prostoru"
 
@@ -19393,6 +19396,9 @@ msgstr "Zobrazit překlad"
 
 msgid "Show workspace activity"
 msgstr "Zobrazit aktivitu pracovního prostoru"
+
+msgid "Show Workspace in Sidebar"
+msgstr "Zobrazit pracovní prostor v postranním panelu"
 
 msgid "showArrow opt-in"
 msgstr "showArrow zapnuto"

@@ -14905,6 +14905,9 @@ msgstr "De weergave van resourcegebruik in het opdrachtenpalet openen"
 msgid "Open the run's workspace"
 msgstr "De werkruimte van de run openen"
 
+msgid "Open the sidebar and scroll to the workspace on screen"
+msgstr "De zijbalk openen en naar de werkruimte op het scherm scrollen"
+
 msgid "open the task in a workspace"
 msgstr "de taak in een werkruimte openen"
 
@@ -19393,6 +19396,9 @@ msgstr "Vertaling tonen"
 
 msgid "Show workspace activity"
 msgstr "Werkruimteactiviteit tonen"
+
+msgid "Show Workspace in Sidebar"
+msgstr "Werkruimte in de zijbalk tonen"
 
 msgid "showArrow opt-in"
 msgstr "showArrow inschakelen"

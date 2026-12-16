@@ -14905,6 +14905,9 @@ msgstr "Komut paletinde kaynak kullanımı görünümünü aç"
 msgid "Open the run's workspace"
 msgstr "Çalıştırmanın çalışma alanını aç"
 
+msgid "Open the sidebar and scroll to the workspace on screen"
+msgstr "Kenar çubuğunu aç ve ekrandaki çalışma alanına kaydır"
+
 msgid "open the task in a workspace"
 msgstr "görevi çalışma alanında açma"
 
@@ -19393,6 +19396,9 @@ msgstr "Çeviriyi göster"
 
 msgid "Show workspace activity"
 msgstr "Çalışma alanı etkinliğini göster"
+
+msgid "Show Workspace in Sidebar"
+msgstr "Çalışma alanını kenar çubuğunda göster"
 
 msgid "showArrow opt-in"
 msgstr "showArrow açık"

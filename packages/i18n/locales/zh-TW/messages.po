@@ -14905,6 +14905,9 @@ msgstr "在命令面板中開啟資源用量檢視"
 msgid "Open the run's workspace"
 msgstr "開啟這次執行的工作區"
 
+msgid "Open the sidebar and scroll to the workspace on screen"
+msgstr "開啟側邊欄並捲動到目前顯示的工作區"
+
 msgid "open the task in a workspace"
 msgstr "在工作區中開啟任務"
 
@@ -19393,6 +19396,9 @@ msgstr "顯示譯文"
 
 msgid "Show workspace activity"
 msgstr "顯示工作區動態"
+
+msgid "Show Workspace in Sidebar"
+msgstr "在側邊欄中顯示工作區"
 
 msgid "showArrow opt-in"
 msgstr "showArrow按需開啟"

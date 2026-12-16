@@ -56,6 +56,7 @@ import {
 import { useDashboardSidebarData } from "./hooks/useDashboardSidebarData";
 import { useDashboardSidebarShortcuts } from "./hooks/useDashboardSidebarShortcuts";
 import { useMigrateLegacySidebarFolders } from "./hooks/useMigrateLegacySidebarFolders";
+import { useRevealWorkspaceInSidebar } from "./hooks/useRevealWorkspaceInSidebar";
 import { useDashboardSidebarDnd } from "./hooks/useSidebarDnd";
 import { DashboardSidebarActionsProvider } from "./providers/DashboardSidebarActionsProvider";
 import { DashboardSidebarDndProvider } from "./providers/DashboardSidebarDndProvider";
@@ -315,6 +316,17 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 		sessionChildren,
 		{ revealCollapsed: !isFilterActive, pinnedWorkspaces },
 	);
+	const clearFilters = useCallback(() => {
+		setProjectFilterQuery("");
+		setSidebarProjectHostFilter("all");
+	}, [setSidebarProjectHostFilter]);
+	useRevealWorkspaceInSidebar({
+		pinnedWorkspaces,
+		sessionChildren,
+		projects: sortedGroups,
+		filteredProjects: displayedGroups,
+		clearFilters,
+	});
 	const sessionsLaneCollapsed = useSidebarSectionsCollapseStore(
 		(s) => s.collapsed.sessions,
 	);

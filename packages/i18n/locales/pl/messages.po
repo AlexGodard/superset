@@ -14905,6 +14905,9 @@ msgstr "Otwórz widok zużycia zasobów w palecie poleceń"
 msgid "Open the run's workspace"
 msgstr "Otwórz obszar roboczy uruchomienia"
 
+msgid "Open the sidebar and scroll to the workspace on screen"
+msgstr "Otwórz pasek boczny i przewiń do obszaru roboczego na ekranie"
+
 msgid "open the task in a workspace"
 msgstr "otworzyć zadania w obszarze roboczym"
 
@@ -19393,6 +19396,9 @@ msgstr "Pokaż tłumaczenie"
 
 msgid "Show workspace activity"
 msgstr "Pokaż aktywność obszaru roboczego"
+
+msgid "Show Workspace in Sidebar"
+msgstr "Pokaż obszar roboczy na pasku bocznym"
 
 msgid "showArrow opt-in"
 msgstr "showArrow włączone"

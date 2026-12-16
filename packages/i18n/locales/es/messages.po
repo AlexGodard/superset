@@ -14905,6 +14905,9 @@ msgstr "Abrir la vista de uso de recursos en la paleta de comandos"
 msgid "Open the run's workspace"
 msgstr "Abrir el espacio de trabajo de la ejecución"
 
+msgid "Open the sidebar and scroll to the workspace on screen"
+msgstr "Abrir la barra lateral y desplazarse hasta el espacio de trabajo en pantalla"
+
 msgid "open the task in a workspace"
 msgstr "abrir la tarea en un espacio de trabajo"
 
@@ -19393,6 +19396,9 @@ msgstr "Ver la traducción"
 
 msgid "Show workspace activity"
 msgstr "Mostrar actividad del espacio de trabajo"
+
+msgid "Show Workspace in Sidebar"
+msgstr "Mostrar el espacio de trabajo en la barra lateral"
 
 msgid "showArrow opt-in"
 msgstr "showArrow opcional"
