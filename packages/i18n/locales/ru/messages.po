@@ -15316,6 +15316,9 @@ msgstr "Открыть просмотр потребления ресурсов 
 msgid "Open the run's workspace"
 msgstr "Открыть рабочую область запуска"
 
+msgid "Open the sidebar and scroll to the workspace on screen"
+msgstr "Открыть боковую панель и прокрутить к рабочей области на экране"
+
 msgid "Open the sign-in page and enter this code. Codex then uses this account on this machine and in cloud workspaces."
 msgstr "Откройте страницу входа и введите этот код. После этого Codex будет использовать этот аккаунт на этом компьютере и в облачных рабочих областях."
 
@@ -20051,6 +20054,9 @@ msgstr "Показать перевод"
 
 msgid "Show workspace activity"
 msgstr "Показать активность рабочего пространства"
+
+msgid "Show Workspace in Sidebar"
+msgstr "Показать рабочую область в боковой панели"
 
 msgid "showArrow opt-in"
 msgstr "showArrow по желанию"

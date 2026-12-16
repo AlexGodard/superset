@@ -15316,6 +15316,9 @@ msgstr "Buka tampilan penggunaan sumber daya di command palette"
 msgid "Open the run's workspace"
 msgstr "Buka workspace run ini"
 
+msgid "Open the sidebar and scroll to the workspace on screen"
+msgstr "Buka sidebar dan gulir ke workspace yang sedang tampil"
+
 msgid "Open the sign-in page and enter this code. Codex then uses this account on this machine and in cloud workspaces."
 msgstr "Buka halaman masuk dan masukkan kode ini. Codex lalu menggunakan akun ini di mesin ini dan di workspace cloud."
 
@@ -20051,6 +20054,9 @@ msgstr "Tampilkan terjemahan"
 
 msgid "Show workspace activity"
 msgstr "Tampilkan aktivitas workspace"
+
+msgid "Show Workspace in Sidebar"
+msgstr "Tampilkan Workspace di Sidebar"
 
 msgid "showArrow opt-in"
 msgstr "showArrow opsional"
