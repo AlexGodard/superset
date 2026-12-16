@@ -15367,6 +15367,9 @@ msgstr "Otevřít v paletě příkazů přehled využití prostředků"
 msgid "Open the run's workspace"
 msgstr "Otevřít pracovní prostor běhu"
 
+msgid "Open the sidebar and scroll to the workspace on screen"
+msgstr "Otevřít postranní panel a posunout na pracovní prostor na obrazovce"
+
 msgid "Open the sign-in page and enter this code. Codex then uses this account on this machine and in cloud workspaces."
 msgstr "Otevřete přihlašovací stránku a zadejte tento kód. Codex pak bude tento účet používat na tomto počítači a v cloudových pracovních prostorech."
 
@@ -20129,6 +20132,9 @@ msgstr "Zobrazit překlad"
 
 msgid "Show workspace activity"
 msgstr "Zobrazit aktivitu pracovního prostoru"
+
+msgid "Show Workspace in Sidebar"
+msgstr "Zobrazit pracovní prostor v postranním panelu"
 
 msgid "showArrow opt-in"
 msgstr "showArrow zapnuto"

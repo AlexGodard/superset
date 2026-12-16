@@ -15367,6 +15367,9 @@ msgstr "Otwórz widok zużycia zasobów w palecie poleceń"
 msgid "Open the run's workspace"
 msgstr "Otwórz obszar roboczy uruchomienia"
 
+msgid "Open the sidebar and scroll to the workspace on screen"
+msgstr "Otwórz pasek boczny i przewiń do obszaru roboczego na ekranie"
+
 msgid "Open the sign-in page and enter this code. Codex then uses this account on this machine and in cloud workspaces."
 msgstr "Otwórz stronę logowania i wpisz ten kod. Codex będzie wtedy używać tego konta na tym komputerze i w obszarach roboczych w chmurze."
 
@@ -20129,6 +20132,9 @@ msgstr "Pokaż tłumaczenie"
 
 msgid "Show workspace activity"
 msgstr "Pokaż aktywność obszaru roboczego"
+
+msgid "Show Workspace in Sidebar"
+msgstr "Pokaż obszar roboczy na pasku bocznym"
 
 msgid "showArrow opt-in"
 msgstr "showArrow włączone"

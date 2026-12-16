@@ -15367,6 +15367,9 @@ msgstr "명령 팔레트에서 리소스 사용량 보기를 엽니다"
 msgid "Open the run's workspace"
 msgstr "실행의 워크스페이스 열기"
 
+msgid "Open the sidebar and scroll to the workspace on screen"
+msgstr "사이드바를 열고 화면에 있는 워크스페이스로 스크롤합니다"
+
 msgid "Open the sign-in page and enter this code. Codex then uses this account on this machine and in cloud workspaces."
 msgstr "로그인 페이지를 열고 이 코드를 입력하세요. 그러면 Codex가 이 컴퓨터와 클라우드 워크스페이스에서 이 계정을 사용합니다."
 
@@ -20129,6 +20132,9 @@ msgstr "번역 보기"
 
 msgid "Show workspace activity"
 msgstr "워크스페이스 활동 표시"
+
+msgid "Show Workspace in Sidebar"
+msgstr "사이드바에서 워크스페이스 표시"
 
 msgid "showArrow opt-in"
 msgstr "showArrow 선택 사용"
