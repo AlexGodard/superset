@@ -1,0 +1,1 @@
+export { useRevealWorkspaceInSidebar } from "./useRevealWorkspaceInSidebar";
