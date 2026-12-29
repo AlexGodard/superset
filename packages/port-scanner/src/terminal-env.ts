@@ -12,9 +12,6 @@ export const TERMINAL_ID_ENV_KEYS = [
 	"SUPERSET_PANE_ID",
 ] as const;
 
-/** `ps -p` takes a comma list; keep each invocation's argv comfortably short. */
-const PS_PID_BATCH = 200;
-
 /**
  * Read the owning terminal id from each process's environment.
  *
@@ -71,24 +68,42 @@ async function readTerminalIdsDarwin(
 		timeout: EXEC_TIMEOUT_MS,
 		signal,
 	};
-	const values = new Map<number, string | null>();
-	for (let i = 0; i < pids.length; i += PS_PID_BATCH) {
-		const batch = pids.slice(i, i + PS_PID_BATCH);
-		const commands = await runTolerant(
-			psCommand(),
-			["-ww", "-o", "pid=,command=", "-p", batch.join(",")],
-			options,
-		);
-		const output = await runTolerant(
-			psCommand(),
-			["-Eww", "-o", "pid=,command=", "-p", batch.join(",")],
-			options,
-		);
-		for (const [pid, value] of parsePsEnvOutput(output, commands)) {
-			values.set(pid, value);
-		}
+	const wanted = new Set(pids);
+	const selection = psSelection(wanted);
+	const commands = await runTolerant(
+		psCommand(),
+		["-ww", "-o", "pid=,command=", ...selection],
+		options,
+	);
+	const output = await runTolerant(
+		psCommand(),
+		["-Eww", "-o", "pid=,command=", ...selection],
+		options,
+	);
+	return parsePsEnvOutput(output, commands, wanted);
+}
+
+/**
+ * The `ps` arguments that select `pids`: a single pid by itself, otherwise every
+ * process, for the caller to filter. On macOS `ps -p` is slow for a list of two or
+ * more. With 2,200 processes it took 1.4 to 5 s for 2 pids and for 150 alike,
+ * against 0.01 s for one pid, 0.3 s for `-A` and 0.6 s for `-A` with environments.
+ */
+export function psSelection(pids: Set<number>): string[] {
+	return pids.size === 1 ? ["-p", [...pids].join(",")] : ["-A"];
+}
+
+/** The pid and the rest of each `ps` line, for the wanted pids only. */
+function* psLines(
+	output: string,
+	wanted?: Set<number>,
+): Generator<[pid: number, rest: string]> {
+	for (const line of output.split("\n")) {
+		const pid = Number.parseInt(line, 10);
+		if (Number.isNaN(pid) || (wanted && !wanted.has(pid))) continue;
+		const rest = line.match(/^\s*\d+\s+(.*)$/)?.[1];
+		if (rest !== undefined) yield [pid, rest];
 	}
-	return values;
 }
 
 /**
@@ -96,24 +111,16 @@ async function readTerminalIdsDarwin(
  * environment. Arguments can mention terminal IDs without owning a terminal.
  * If the observed argv prefix does not match, fail closed for that PID. This is a best-effort
  * attribution hint, not a security boundary: ps does not escape environment values.
+ * With `wanted`, lines of other pids are skipped before their environment is split.
  */
 export function parsePsEnvOutput(
 	output: string,
 	commandOutput: string,
+	wanted?: Set<number>,
 ): Map<number, string | null> {
-	const commands = new Map<number, string>();
-	for (const line of commandOutput.split("\n")) {
-		const match = line.match(/^\s*(\d+)\s+(.*)$/);
-		if (match?.[1] && match[2]) commands.set(Number(match[1]), match[2]);
-	}
+	const commands = new Map(psLines(commandOutput, wanted));
 	const values = new Map<number, string | null>();
-	for (const line of output.split("\n")) {
-		const match = line.match(/^\s*(\d+)\s+(.*)$/);
-		if (!match) continue;
-		const pidStr = match[1];
-		const rest = match[2];
-		if (pidStr === undefined || rest === undefined) continue;
-		const pid = Number.parseInt(pidStr, 10);
+	for (const [pid, rest] of psLines(output, wanted)) {
 		const command = commands.get(pid);
 		const environment =
 			command && rest.startsWith(`${command} `)

@@ -3,6 +3,7 @@ import os from "node:os";
 import { pickEnvValue } from "./procfs.ts";
 import {
 	parsePsEnvOutput,
+	psSelection,
 	readTerminalIdsFromEnv,
 	TERMINAL_ID_ENV_KEYS,
 } from "./terminal-env.ts";
@@ -79,8 +80,24 @@ describe("parsePsEnvOutput", () => {
 		expect(parsed.get(2)).toBeNull();
 	});
 
+	it("returns only the wanted pids of a listing of every process", () => {
+		const parsed = parsePsEnvOutput(
+			` 1 node a.js SUPERSET_TERMINAL_ID=one\n 12 node b.js SUPERSET_TERMINAL_ID=${TERMINAL}`,
+			" 1 node a.js\n 12 node b.js",
+			new Set([12, 99]),
+		);
+		expect([...parsed]).toEqual([[12, TERMINAL]]);
+	});
+
 	it("handles empty output", () => {
 		expect(parsePsEnvOutput("", "").size).toBe(0);
+	});
+});
+
+describe("psSelection", () => {
+	it("asks for one pid by itself, and for every process otherwise", () => {
+		expect(psSelection(new Set([7]))).toEqual(["-p", "7"]);
+		expect(psSelection(new Set([7, 9]))).toEqual(["-A"]);
 	});
 });
 
@@ -125,7 +142,7 @@ describe("readTerminalIdsFromEnv (real processes)", () => {
 	);
 
 	it.skipIf(!supported)(
-		"ignores an argument-only ID across targeted batches",
+		"ignores an argument-only ID, for one pid and for several",
 		async () => {
 			const fake = await spawnIdle({
 				env: { SUPERSET_TERMINAL_ID: "", SUPERSET_PANE_ID: "" },
@@ -136,13 +153,11 @@ describe("readTerminalIdsFromEnv (real processes)", () => {
 				argument: "SUPERSET_TERMINAL_ID=argument-only",
 			});
 			try {
-				for (const pids of [
-					[fake.pid, real.pid],
-					[...Array<number>(201).fill(fake.pid), real.pid],
-				]) {
+				for (const pids of [[fake.pid], [real.pid], [fake.pid, real.pid]]) {
 					const ids = await readTerminalIdsFromEnv(pids);
-					expect(ids.get(fake.pid)).toBeNull();
-					expect(ids.get(real.pid)).toBe(TERMINAL);
+					expect(ids.size).toBe(pids.length);
+					expect(ids.get(fake.pid) ?? null).toBeNull();
+					if (pids.includes(real.pid)) expect(ids.get(real.pid)).toBe(TERMINAL);
 				}
 			} finally {
 				fake.kill();
